@@ -3,6 +3,7 @@
 	path =
 	excludesfile = /Users/pathomporn.s/.gitignore_global
 	editor = vim
+	hooksPath = /Users/pathomporn.s/agent-os/shared/symlink/git-hooks
 [mergetool "sourcetree"]
 	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
@@ -48,7 +49,7 @@
 		--bind=\"ctrl-a:execute(bash -c \\\"for c in {+1}; do git stash apply \\$c && echo '✅ Applied \\$c'; done\\\")+abort\" \
 		--bind=\"ctrl-s:execute(bash -c \\\"for c in {+1}; do git stash store -m 'Recovered: \\$c' \\$c && echo '💾 Stored \\$c'; done\\\")+abort\""
 [pull]
-	ff = true
+	ff = only
 [fetch]
 	prune = true
 [push]
@@ -60,8 +61,8 @@
   path = ~/.gitconfig-personal
 [includeIf "gitdir:~/w/"]
   path = ~/.gitconfig-work
-# [includeIf "gitdir:~/w/d/mts/"]
-#   path = ~/.gitconfig-work-mts
+[includeIf "gitdir:~/w/d/mts-aomx/"]
+  path = ~/.gitconfig-work-mts
 [credential]
 	helper = osxkeychain
 # [diff]
@@ -73,3 +74,7 @@
 # [difftool "windsurf"]
 # 	cmd = surf --wait --diff $LOCAL $REMOTE
 # 	trustExitCode = true
+[url "git@ssh.bitbucket.org:"]
+	insteadOf = git@bitbucket.org:
+[url "ssh://git@ssh.bitbucket.org/"]
+	insteadOf = ssh://git@bitbucket.org/
