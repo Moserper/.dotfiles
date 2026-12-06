@@ -2,7 +2,7 @@
 	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
 	path =
 	excludesfile = /Users/pathomporn.s/.gitignore_global
-	editor = vim
+	editor = nvim
 	hooksPath = /Users/pathomporn.s/agent-os/shared/symlink/git-hooks
 [mergetool "sourcetree"]
 	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
